@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Cache-Control" content="no-cache">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <title>Inventario PRO - COLOR</title>
+    <style>
+        body { background: linear-gradient(135deg, #FF006E 0%, #FB5607 25%, #FFBE0B 50%, #8338EC 75%, #3A86FF 100%)!important; min-height: 100vh!important; display: flex!important; align-items: center!important; justify-content: center!important; padding: 20px!important; margin: 0!important; }
+    .main-card { background: #FFFFFF!important; border-radius: 25px!important; padding: 35px!important; width: 100%!important; max-width: 950px!important; border: 8px solid #FF006E!important; box-shadow: 0 0 40px #8338EC, 0 0 80px #3A86FF!important; }
+        h2 { color: #8338EC!important; font-weight: 900!important; font-size: 2.5rem!important; text-shadow: 2px 2px 0px #FFBE0B!important; }
+    .btn-crear { background: #FF006E!important; color: #FFFFFF!important; font-weight: 800!important; border-radius: 15px!important; border: 4px solid #FB5607!important; padding: 12px 25px!important; box-shadow: 0 5px 0 #FB5607!important; }
+    .table { margin-top: 25px!important; border-collapse: separate!important; border-spacing: 0 12px!important; }
+    .table thead th { background: #3A86FF!important; color: #FFFFFF!important; font-weight: 900!important; text-transform: uppercase!important; padding: 15px!important; border: 3px solid #FFFFFF!important; }
+    .table tbody tr { background: #FFBE0B!important; }
+    .table tbody tr:nth-child(2n) { background: #06D6A0!important; }
+    .table tbody tr:nth-child(3n) { background: #FF006E!important; }
+    .table tbody tr:nth-child(4n) { background: #8338EC!important; }
+    .table tbody td { color: #FFFFFF!important; font-weight: 800!important; padding: 18px!important; border: 3px solid #FFFFFF!important; text-shadow: 1px 1px 2px rgba(0,0,0,0.3)!important; font-size: 1.1rem!important; }
+    .table tbody tr:nth-child(1n) td,.table tbody tr:nth-child(2n) td { color: #000000!important; text-shadow: none!important; }
+    .numero { background: #FFFFFF!important; color: #FF006E!important; padding: 8px 14px!important; border-radius: 50%!important; font-weight: 900!important; border: 3px solid #000000!important; min-width: 40px; display: inline-block; }
+    .stock-badge { background: #000000!important; color: #FFBE0B!important; padding: 8px 15px!important; border-radius: 10px!important; font-weight: 900!important; border: 2px solid #FFBE0B!important; }
+    .btn-editar { background: #3A86FF!important; color: white!important; border: 3px solid #FFFFFF!important; border-radius: 10px!important; padding: 10px 14px!important; font-weight: 800!important; }
+    .btn-eliminar { background: #FB5607!important; color: white!important; border: 3px solid #FFFFFF!important; border-radius: 10px!important; padding: 10px 14px!important; font-weight: 800!important; }
+    </style>
+</head>
+<body>
+<div class="main-card">
+    <div class="d-flex justify-content-between align-items-center">
+        <h2><i class="bi bi-stars"></i> MIS PRODUCTOS</h2>
+        <a href="/create" class="btn btn-crear"><i class="bi bi-plus-circle-fill me-2"></i>NUEVO</a>
+    </div>
+
+    <table class="table text-center">
+        <thead>
+            <tr>
+                <th><i class="bi bi-upc-scan"></i> ID</th>
+                <th><i class="bi bi-tag-fill"></i> PRODUCTO</th>
+                <th><i class="bi bi-cash-coin"></i> PRECIO</th>
+                <th><i class="bi bi-boxes"></i> STOCK</th>
+                <th><i class="bi bi-gear-fill"></i> ACCIÓN</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in products %}
+            <tr>
+                <td><span class="numero">{{ p.id }}</span></td>
+                <td>{{ p.name }}</td>
+                <td>${{ p.price }}</td>
+                <td><span class="stock-badge"><i class="bi bi-box-seam"></i> {{ p.stock }}</span></td>
+                <td>
+                    <a href="/edit/{{ p.id }}" class="btn-editar me-2" title="Editar"><i class="bi bi-pencil-fill"></i></a>
+                    <button class="btn-eliminar" onclick="confirmarEliminar('{{ p.id }}','{{ p.name }}')" title="Eliminar"><i class="bi bi-trash3-fill"></i></button>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+function confirmarEliminar(id,nombre){
+    Swal.fire({
+        title: '¿BORRAR?',
+        html: '<h2 style="color:#FF006E;font-weight:900;">'+nombre+'</h2>',
+        icon: 'warning',
+        background: '#FFBE0B',
+        color: '#000000',
+        confirmButtonColor: '#FF006E',
+        cancelButtonColor: '#3A86FF',
+        confirmButtonText: '<i class="bi bi-trash3-fill"></i> SI',
+        cancelButtonText: '<i class="bi bi-x-lg"></i> NO',
+        showCancelButton: true
+    }).then(r=>{ if(r.isConfirmed) location.href="/delete/"+id })
+}
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+Swal.fire({ title: '¡HECHO!', text: '{{ messages[0] }}', background: '#06D6A0', color: '#000', confirmButtonColor: '#8338EC' });
+{% endif %}
+{% endwith %}
+</script>
+</body>
+</html>
